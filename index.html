@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html class="dark" lang="nl">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>De Frietbakker | Premium Belgian Fries</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f59e0b",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#1a1a1a",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Language Toggle Styles */
+        body.lang-nl .lang-en { display: none !important; }
+        body.lang-en .lang-nl { display: none !important; }
+
+        /* Custom Animations Classes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-hero-1 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .animate-hero-2 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
+        .animate-hero-3 { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; opacity: 0; }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-animate.show,
+        .slide-left.show,
+        .slide-right.show {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+
+    <script>
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-nl', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+            document.documentElement.lang = lang;
+            
+            document.getElementById('btn-nl').className = lang === 'nl' ? 'text-sm font-bold text-primary transition-all' : 'text-sm font-medium text-slate-400 hover:text-primary transition-all';
+            document.getElementById('btn-en').className = lang === 'en' ? 'text-sm font-bold text-primary transition-all' : 'text-sm font-medium text-slate-400 hover:text-primary transition-all';
+            
+            localStorage.setItem('frietbakkerLang', lang);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('frietbakkerLang') || 'nl';
+            setLanguage(savedLang);
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-animate, .slide-left, .slide-right').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased lang-nl">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl sm:text-3xl">restaurant</span>
+                <h2 class="text-primary text-xl sm:text-2xl font-black tracking-tight transition-transform hover:scale-105 inline-block">De Frietbakker</h2>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#story">
+                    <span class="lang-nl">Ons Verhaal</span><span class="lang-en">Our Story</span>
+                </a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#menu">Menu</a>
+                <a class="text-sm font-medium hover:text-primary transition-colors" href="#visit">
+                    <span class="lang-nl">Bezoek Ons</span><span class="lang-en">Visit</span>
+                </a>
+                <button class="bg-primary text-background-dark px-6 py-2 rounded-lg font-bold text-sm hover:brightness-110 transition-transform hover:-translate-y-0.5">
+                    <span class="lang-nl">Bestel Nu</span><span class="lang-en">Order Now</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Language Switcher -->
+                <div class="flex items-center space-x-2 border-r border-white/10 pr-4 mr-2">
+                    <button onclick="setLanguage('nl')" id="btn-nl" class="text-sm font-bold text-primary transition-all">NL</button>
+                    <span class="text-slate-600">|</span>
+                    <button onclick="setLanguage('en')" id="btn-en" class="text-sm font-medium text-slate-400 hover:text-primary transition-all">EN</button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-slate-100 hover:text-primary transition-colors focus:outline-none">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-background-dark border-t border-white/10 shadow-xl absolute w-full left-0 top-20 transition-all">
+            <div class="px-4 pt-4 pb-6 space-y-4">
+                <a onclick="toggleMobileMenu()" class="block text-base font-medium text-white hover:text-primary transition-colors" href="#story">
+                    <span class="lang-nl">Ons Verhaal</span><span class="lang-en">Our Story</span>
+                </a>
+                <a onclick="toggleMobileMenu()" class="block text-base font-medium text-white hover:text-primary transition-colors" href="#menu">Menu</a>
+                <a onclick="toggleMobileMenu()" class="block text-base font-medium text-white hover:text-primary transition-colors" href="#visit">
+                    <span class="lang-nl">Bezoek Ons</span><span class="lang-en">Visit</span>
+                </a>
+                <button class="w-full text-center bg-primary text-background-dark px-4 py-3 rounded-lg font-bold mt-4 hover:brightness-110 transition-colors">
+                    <span class="lang-nl">Bestel Nu</span><span class="lang-en">Order Now</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative w-full h-[85vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent z-10"></div>
+            <div class="absolute inset-0">
+                <img alt="Golden crispy Belgian fries" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYIr2Kr26ieaAsQtG5zac5NNwVrqKfukU4k6ZfZRpEARMWSx9ETD_m_9LtPECF5gPyzs1NglRPSfS7fl2c9rlMPdtBNoP2XMqAl63k5k57T-nJJW5MV6x7BjFuz7lN1UyYrqr3zJoW5lpSR7QOXaq-EZQBEZ4rd_hOsUCKWQvM5--zp29kpOc-v4Nfl7jCY5Q_43BD3cZ1zWU1h253blGmnUiU7_N0WbNlo5kS7vk9xZkCJ3lc2DWAuO-r3vjlDFjAV-uqCNCKv3A"/>
+            </div>
+            <div class="relative z-20 text-center px-4 w-full max-w-4xl mx-auto mt-16">
+                <h1 class="text-4xl sm:text-5xl md:text-7xl font-black text-white mb-4 md:mb-6 tracking-tight leading-tight animate-hero-1">
+                    <span class="lang-nl">De Gouden Standaard van <span class="text-primary">Belgische Friet</span></span>
+                    <span class="lang-en">The Golden Standard of <span class="text-primary">Belgian Fries</span></span>
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-slate-200 mb-8 md:mb-10 max-w-2xl mx-auto font-light animate-hero-2">
+                    <span class="lang-nl">Authentiek. Lokaal. Perfectie in elke hap. Ervaar de traditionele smaak van Ranst.</span>
+                    <span class="lang-en">Authentic. Local. Perfection in every bite. Experience the traditional taste of Ranst.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto px-4 sm:px-0 animate-hero-3">
+                    <a class="w-full sm:w-auto px-10 py-4 bg-primary text-background-dark rounded-xl font-bold text-base sm:text-lg hover:scale-105 transition-transform text-center shadow-lg" href="#menu">
+                        <span class="lang-nl">Bekijk Menu</span><span class="lang-en">View Menu</span>
+                    </a>
+                    <a class="w-full sm:w-auto px-10 py-4 border-2 border-white/20 text-white rounded-xl font-bold text-base sm:text-lg hover:bg-white/10 transition-colors text-center" href="#visit">
+                        <span class="lang-nl">Bezoek Ons</span><span class="lang-en">Visit Us</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Story -->
+        <section class="py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden" id="story">
+            <div class="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
+                <div class="space-y-6 slide-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
+                        <span class="material-symbols-outlined text-sm">star</span> 
+                        <span class="lang-nl">4.8 Beoordeling in Ranst</span><span class="lang-en">4.8 Rating in Ranst</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight">
+                        <span class="lang-nl">Lokale Wortels, Premium Kwaliteit</span>
+                        <span class="lang-en">Local Roots, Premium Quality</span>
+                    </h2>
+                    <p class="text-slate-400 text-base md:text-lg leading-relaxed">
+                        <span class="lang-nl">Geboren in het hart van Ranst, werd De Frietbakker opgericht met een simpel principe: de kunst van de Belgische friet perfectioneren. Wij halen onze Bintje aardappelen direct bij lokale boeren, zodat elke portie aan onze strenge eisen voldoet.</span>
+                        <span class="lang-en">Born in the heart of Ranst, De Frietbakker was founded on a simple principle: to perfect the art of the Belgian fry. We source our Bintje potatoes directly from local farmers, ensuring every batch meets our exacting standards.</span>
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 pt-6">
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/30 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-3xl mb-4">agriculture</span>
+                            <h4 class="font-bold text-lg mb-1">
+                                <span class="lang-nl">Lokale Aardappelen</span><span class="lang-en">Local Potatoes</span>
+                            </h4>
+                            <p class="text-sm text-slate-400">
+                                <span class="lang-nl">Wekelijks gehaald uit de beste velden van Ranst.</span>
+                                <span class="lang-en">Sourced weekly from Ranst's finest fields.</span>
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/30 transition-colors">
+                            <span class="material-symbols-outlined text-primary text-3xl mb-4">skillet</span>
+                            <h4 class="font-bold text-lg mb-1">
+                                <span class="lang-nl">Dubbel Gebakken</span><span class="lang-en">Double Fried</span>
+                            </h4>
+                            <p class="text-sm text-slate-400">
+                                <span class="lang-nl">Gebakken in traditioneel rundvet voor de smaak.</span>
+                                <span class="lang-en">Fried in traditional beef tallow for flavor.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative rounded-3xl overflow-hidden aspect-square slide-right">
+                    <img alt="Freshly fried potatoes" class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDChLGOI4eTLpsw8D0WO9Ic92UklhQ2XBHsGRx-qqPpGUZgXPekDG1MEKVsy796LT9h-BjSj2cVbmq7QuaSbwtzhRAkDgAvkYeobhTyc214UvSnUpQMpFUi45IPKNm_tngdLM7CALhNqiPImu0v79AB6miHT--69vo46MLQKGNkSUQN24nCRx3_Q6MB0eV0QHWiBxUf2YdscxGgqLKQ1IJSe935jSvemzUmFOsaqRJh6qEhqOA0P4Hz0VYxJRu3LTeOaf4RusKoLbs"/>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="py-16 md:py-24 bg-white/[0.02] border-y border-white/5" id="menu">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center mb-12 md:mb-16 scroll-animate">
+                <h2 class="text-3xl md:text-5xl font-black mb-6">
+                    <span class="lang-nl">Ons Menu</span><span class="lang-en">Our Menu</span>
+                </h2>
+                <div class="flex flex-wrap justify-center gap-3 md:gap-4 mt-6 md:mt-8">
+                    <button class="px-6 md:px-8 py-2 md:py-3 rounded-full bg-primary text-background-dark font-bold text-sm md:text-base">Friet</button>
+                    <button class="px-6 md:px-8 py-2 md:py-3 rounded-full bg-white/5 hover:bg-white/10 font-bold transition-colors text-sm md:text-base">Burgers</button>
+                    <button class="px-6 md:px-8 py-2 md:py-3 rounded-full bg-white/5 hover:bg-white/10 font-bold transition-colors text-sm md:text-base">Snacks</button>
+                    <button class="px-6 md:px-8 py-2 md:py-3 rounded-full bg-white/5 hover:bg-white/10 font-bold transition-colors text-sm md:text-base">Sauzen</button>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Item 1 -->
+                <div class="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-primary/50 transition-all scroll-animate delay-100">
+                    <div class="h-48 md:h-56 relative overflow-hidden">
+                        <img alt="Small Fries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbThvvk9QSZ-qHB9mzUj05Qla_HkFlKvPQf-rApNLC2v9eTuqbU_ijv3IqE48ORq4VZjNRkPuwrPZ7CCFw5bwQs021HeNpgrlzupoamFXmUN4d8AZVaIJwYOUhAK_3ynyfWG6Rn6ZCZiJO8AUht_eVSD5mRu5od5r6v1hMGfwepPkrqSnWcUU2q5qs5sZUhNtx9M-29rB0QRenfYEuEECGE5rGW7X9sHfsmSNRqprMjQwhDH2br2g-dr8wvPHEhutb76o_4jOzJPI"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg md:text-xl font-bold">
+                                <span class="lang-nl">Kleine Friet</span><span class="lang-en">Small Friet</span>
+                            </h3>
+                            <span class="text-primary font-bold">€3,20</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">
+                            <span class="lang-nl">Een perfecte portie van onze gouden Bintje frieten.</span>
+                            <span class="lang-en">A perfect portion of our signature golden Bintje fries.</span>
+                        </p>
+                        <button class="w-full py-3 bg-white/5 hover:bg-primary hover:text-background-dark rounded-xl font-bold transition-all text-sm">
+                            <span class="lang-nl">Toevoegen</span><span class="lang-en">Add to Order</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-primary/50 transition-all scroll-animate delay-200">
+                    <div class="h-48 md:h-56 relative overflow-hidden">
+                        <img alt="Classic Burger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHnOK4apT69HvS5XfZoZ5wR0nJZ2TNBLao5kE12zol80TaVCzn4ijhFTv3V2ArdmKHUj2duR7Jru_nm_-_s9k3fWDqZu30RPuUTUkanYBPwkXJVxWtn37wlMFwSHA-EsnM5yGVibZwwKF5uTnxksV6rljrV8elayt649T7LCnls2mnja7fqgV5wV0nWC3gJa0XAK1_kVa7an0G4PFy7-n7Uw0G2hBIZ2XJV7EiiFPNVvXtTViSe_wyRWa9P8Jem_sq2HAIGybb0Ew"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg md:text-xl font-bold">De Bakker Burger</h3>
+                            <span class="text-primary font-bold">€8,50</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">
+                            <span class="lang-nl">Rundsburger, lokale cheddar, huisgemaakte saus en verse groenten.</span>
+                            <span class="lang-en">Beef patty, local cheddar, house-made sauce, and fresh vegetables.</span>
+                        </p>
+                        <button class="w-full py-3 bg-white/5 hover:bg-primary hover:text-background-dark rounded-xl font-bold transition-all text-sm">
+                            <span class="lang-nl">Toevoegen</span><span class="lang-en">Add to Order</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-primary/50 transition-all scroll-animate delay-300">
+                    <div class="h-48 md:h-56 relative overflow-hidden">
+                        <img alt="Large Fries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7cTUmoVUEnk1jakn6T5th3NLpIFb9PX7R28y-Mjz3G0u35TySzYPP3alrdjIsC6p0wn6Scyb7_jJIy4H0cPXnJVI2_9Eg8c3lQrPE8v6PTd0EtKlWukPf1c_IWpZ-zTxiA3s2yp5b64DBP1paO0nJxg6SCrrKXLi9tEWuHAcD0jD7v14m3mSpc_rLMo1S-o_3_jFYK6eZZVUzJiGVngJDI3sZEUh_5csbug3So4t8kPKg34RuUWmver9MUhOR138orwW8z0iLT68"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg md:text-xl font-bold">
+                                <span class="lang-nl">Grote Friet</span><span class="lang-en">Large Friet</span>
+                            </h3>
+                            <span class="text-primary font-bold">€4,50</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-4">
+                            <span class="lang-nl">Om te delen of voor grote honger. Geserveerd in onze iconische puntzak.</span>
+                            <span class="lang-en">Sharing size or for the truly hungry. Comes in our iconic paper cone.</span>
+                        </p>
+                        <button class="w-full py-3 bg-white/5 hover:bg-primary hover:text-background-dark rounded-xl font-bold transition-all text-sm">
+                            <span class="lang-nl">Toevoegen</span><span class="lang-en">Add to Order</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Hours -->
+        <section class="py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto overflow-hidden" id="visit">
+            <div class="grid lg:grid-cols-5 gap-10 md:gap-12">
+                <div class="lg:col-span-2 space-y-8 slide-left">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black mb-4 tracking-tight">
+                            <span class="lang-nl">Bezoek Ons</span><span class="lang-en">Visit Us</span>
+                        </h2>
+                        <p class="text-slate-400">
+                            <span class="lang-nl">Kom langs voor de meest verse frietjes in de provincie.</span>
+                            <span class="lang-en">Stop by for the freshest fries in the province.</span>
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-4 group">
+                            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">location_on</span>
+                            <div>
+                                <h4 class="font-bold">
+                                    <span class="lang-nl">Adres</span><span class="lang-en">Address</span>
+                                </h4>
+                                <p class="text-slate-400">Lostraat 25, 2520 Ranst</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 group">
+                            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">schedule</span>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-bold">
+                                        <span class="lang-nl">Openingsuren</span><span class="lang-en">Hours</span>
+                                    </h4>
+                                    <span class="px-3 py-1 bg-green-500/10 text-green-500 text-xs font-bold rounded-full border border-green-500/20">
+                                        <span class="lang-nl">Nu Open</span><span class="lang-en">Open Now</span>
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-y-2 text-sm text-slate-400 border-t border-white/10 pt-2">
+                                    <span>
+                                        <span class="lang-nl">Woensdag - Zaterdag</span><span class="lang-en">Wed - Sat</span>
+                                    </span>
+                                    <span class="text-right">11:30 - 22:00</span>
+                                    <span>
+                                        <span class="lang-nl">Zondag</span><span class="lang-en">Sunday</span>
+                                    </span>
+                                    <span class="text-right">12:00 - 21:00</span>
+                                    <span class="text-red-400">
+                                        <span class="lang-nl">Maa - Din</span><span class="lang-en">Mon - Tue</span>
+                                    </span>
+                                    <span class="text-right text-red-400">
+                                        <span class="lang-nl">Gesloten</span><span class="lang-en">Closed</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 group">
+                            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">phone</span>
+                            <div>
+                                <h4 class="font-bold">Contact</h4>
+                                <a href="tel:+3234567890" class="text-slate-400 hover:text-primary transition-colors">+32 3 456 78 90</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fully Responsive Google Map Embed -->
+                <div class="lg:col-span-3 h-[300px] sm:h-[400px] md:h-[450px] rounded-3xl overflow-hidden bg-white/5 border border-white/10 relative shadow-2xl slide-right delay-200">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2500.977962876099!2d4.601828071901844!3d51.18262909140272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3fe8548e630ab%3A0x519341da19cb74c6!2sDe%20Frietbakker!5e0!3m2!1sen!2sid!4v1773238186938!5m2!1sen!2sid" 
+                        class="absolute top-0 left-0 w-full h-full"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-background-dark border-t border-white/5 py-10 md:py-12 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 scroll-animate">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-2xl">restaurant</span>
+                <h2 class="text-white text-xl font-black tracking-tight">De Frietbakker</h2>
+            </div>
+            <div class="flex gap-6 md:gap-8 text-slate-400 text-sm font-medium">
+                <a class="hover:text-primary transition-colors hover:-translate-y-1 transform inline-block" href="#">Facebook</a>
+                <a class="hover:text-primary transition-colors hover:-translate-y-1 transform inline-block" href="#">Instagram</a>
+                <a class="hover:text-primary transition-colors hover:-translate-y-1 transform inline-block" href="#">Tripadvisor</a>
+            </div>
+            <div class="text-slate-500 text-xs md:text-sm text-center md:text-left">
+                © 2024 De Frietbakker. Designed by <span class="text-slate-300">rapro</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Scroll Indicator (Optional, added for consistency) -->
+    <div class="fixed bottom-6 right-6 z-50 md:hidden">
+        <a class="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-2xl text-background-dark hover:scale-110 transition-transform" href="#menu">
+            <span class="material-symbols-outlined animate-bounce">expand_more</span>
+        </a>
+    </div>
+
+</body>
+</html>
